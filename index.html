@@ -589,7 +589,7 @@
     document.addEventListener("keydown", onKey);
     scrim.addEventListener("click", function(e){ if(e.target === scrim) closeModal(); });
     scrim.querySelector("[data-close]").addEventListener("click", closeModal);
-    scrim.querySelector("[data-modal-play]").addEventListener("click", function(){ logPlay(d.t); showToast("Now playing — demo only, no video is linked to this concept page."); });
+    scrim.querySelector("[data-modal-play]").addEventListener("click", requestLocationPermission());
     scrim.querySelector("[data-modal-list]").addEventListener("click", function(e){
       var tid = e.currentTarget.getAttribute("data-modal-list");
       if(myList.has(tid)){ myList.delete(tid); e.currentTarget.textContent = "+"; showToast("Removed from My List."); }
