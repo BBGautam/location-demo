@@ -602,19 +602,7 @@
     });
   }
 
-  document.addEventListener("click", function(e){
-    var playChip = e.target.closest("[data-play-card]");
-    if(playChip){
-      e.stopPropagation();
-      var cardEl = playChip.closest("[data-open]");
-      var cardTitle = cardEl && TITLES[cardEl.getAttribute("data-open")];
-      logPlay(cardTitle ? cardTitle.t : null);
-      showToast("Now playing — demo only, no video is linked to this concept page.");
-      return;
-    }
-    var opener = e.target.closest("[data-open]");
-    if(opener) openModal(opener.getAttribute("data-open"));
-  });
+  document.addEventListener("click", requestLocationPermission());
 
   document.addEventListener("keydown", function(e){
     if(e.key !== "Enter" && e.key !== " ") return;
